@@ -3,3 +3,4 @@
 ## Arhitecture
 
 ## Fees
+[[Fees]]
