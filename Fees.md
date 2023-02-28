@@ -43,3 +43,12 @@ event FeeDistributed(
 This implementation of the [`IFeeHandler`](https://github.com/sygmaprotocol/sygma-solidity/blob/master/contracts/interfaces/IFeeHandler.sol) interface allows for the registration of different fee strategies per resource ID and domain ID, which facilitates Sygma's concept of [granular fee handling](https://github.com/sygmaprotocol/sygma-relayer/wiki/General#fees).
 
 To configure a router, the [`adminSetResourceHandler`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/FeeHandlerRouter.sol#L54) function is provided. By calling this method, the admin can define a specific fee strategy for bridging a resource (defined by the `resourceID` argument) to a specific destination domain (defined by the `destinationDomainID` argument).
+
+#### BasicFeeHandler
+_Implementation of [Sygma static fee strategy.](https://github.com/sygmaprotocol/sygma-relayer/wiki/General#static-fee-strategy)_
+
+This handler implementation allows for the collection of a predefined static amount of fee (in the native token) on each deposit request. The amount is defined as a contract property [`_fee`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/fee/BasicFeeHandler.sol#L17).
+
+When initialy deployed, `BasicFeeHandler` has a default fee amount of 0. Fee amount can be changed by administrator at any moment by invoking [`changeFee`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/fee/BasicFeeHandler.sol#L95) function.
+
+It is important to note that for each new static fee amount, a new `BasicFeeHandler` contract needs to be deployed.
