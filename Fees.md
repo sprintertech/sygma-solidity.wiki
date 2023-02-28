@@ -47,7 +47,7 @@ _Implementation of [Sygma static fee strategy.](https://github.com/sygmaprotocol
 
 This handler implementation allows for the collection of a predefined static amount of fee (in the native token) on each deposit request. The amount is defined as a contract property [`_fee`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/fee/BasicFeeHandler.sol#L17).
 
-When initialy deployed, `BasicFeeHandler` has a default fee amount of 0. Fee amount can be changed by administrator at any moment by invoking [`changeFee`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/fee/BasicFeeHandler.sol#L95) function.
+When initially deployed, `BasicFeeHandler` has a default fee amount of 0. The admin can change the fee amount at any moment by invoking [`changeFee`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/fee/BasicFeeHandler.sol#L95) function.
 
 It is important to note that for each new static fee amount, a new `BasicFeeHandler` contract needs to be deployed.
 
@@ -56,9 +56,9 @@ _Implementations of [Sygma dynamic fee strategy.](https://github.com/sygmaprotoc
 
 This handler implementation allows for the usage of **FeeEstimates** provided by the [Sygma Fee Oracle service](https://github.com/sygmaprotocol/sygma-fee-oracle/wiki). It has multiple concrete implementations that are all based on the [`DynamicFeeHandler`](https://github.com/sygmaprotocol/sygma-solidity/blob/master/contracts/handlers/fee/DynamicFeeHandler.sol), which is implementing shared logic.
 
-After a concrete handler is deployed, the administrator needs to set up the address of the fee oracle service by invoking the [`setFeeOracle`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/fee/DynamicFeeHandler.sol#L91) function. This address (*public key*) is used to verify the signature of each fee estimate provided on deposit.
+After a concrete handler is deployed, the admin needs to set up the address of the fee oracle service by invoking the [`setFeeOracle`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/fee/DynamicFeeHandler.sol#L91) function. This address (*public key*) is used to verify the signature of each fee estimate provided on deposit.
 
-In addition to this, administrator needs to configure two properties by invoking [`setFeeProperties`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/fee/DynamicFeeHandler.sol#L101) function:
+In addition to this, the admin needs to configure two properties by invoking [`setFeeProperties`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/fee/DynamicFeeHandler.sol#L101) function:
 - **gasUsed** - a static amount of units of gas that can be used for calculating the final fee.
 - **feePercent** - the percent of the deposited amount taken as a fee.
 
