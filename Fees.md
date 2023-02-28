@@ -40,6 +40,6 @@ event FeeDistributed(
 
 #### FeeHandlerRouter
 
-This implementation of the [`IFeeHandler`](https://github.com/sygmaprotocol/sygma-solidity/blob/master/contracts/interfaces/IFeeHandler.sol) interface allows for the registration of different fee strategies per resource ID and domain ID, which facilitates Sygma's concept of granular fee handling.
+This implementation of the [`IFeeHandler`](https://github.com/sygmaprotocol/sygma-solidity/blob/master/contracts/interfaces/IFeeHandler.sol) interface allows for the registration of different fee strategies per resource ID and domain ID, which facilitates Sygma's concept of [granular fee handling](https://github.com/sygmaprotocol/sygma-relayer/wiki/General#fees).
 
 To configure a router, the [`adminSetResourceHandler`](https://github.com/sygmaprotocol/sygma-solidity/blob/8acbcf051959da21180cf8b9ea708860b0f2fb8e/contracts/handlers/FeeHandlerRouter.sol#L54) function is provided. By calling this method, the admin can define a specific fee strategy for bridging a resource (defined by the `resourceID` argument) to a specific destination domain (defined by the `destinationDomainID` argument).
